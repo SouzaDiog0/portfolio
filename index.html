@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<title>Diogo de Souza Silva — Desenvolvedor Full Stack</title>
+<meta name="description" content="Portfólio de Diogo de Souza Silva, desenvolvedor full stack pleno com atuação em saúde, educação pública e tecnologia." />
+<meta name="theme-color" content="#15161a" id="themeColorMeta" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Diogo de Souza Silva — Desenvolvedor Full Stack" />
+<meta property="og:description" content="Portfólio de Diogo de Souza Silva, desenvolvedor full stack pleno com atuação em saúde, educação pública e tecnologia." />
+<meta property="og:locale" content="pt_BR" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Diogo de Souza Silva — Desenvolvedor Full Stack" />
+<meta name="twitter:description" content="Portfólio de Diogo de Souza Silva, desenvolvedor full stack pleno com atuação em saúde, educação pública e tecnologia." />
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+
+<!-- Runs before first paint so a saved/system theme applies with no flash.
+     Duplicates a sliver of main.js's logic on purpose: it has to be inline
+     and synchronous to run ahead of CSS, so it can't wait for that file. -->
+<script>
+(function () {
+  try {
+    var saved = localStorage.getItem("portfolio-theme");
+    var theme = saved === "dark" || saved === "light" ? saved :
+      (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+    document.documentElement.setAttribute("data-theme", theme);
+  } catch (e) {}
+})();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main-content" data-i18n="a11y.skip_to_content">Pular para o conteúdo</a>
+
+<nav class="topnav" aria-label="Navegação principal" data-i18n-attr="aria-label:a11y.nav">
+  <div class="topnav-inner">
+    <a href="#top" class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">Diogo Souza</span>
+      <span class="brand-slash">/</span>
+      <span class="brand-role">Full-Stack</span>
+    </a>
+
+    <div class="topnav-links" id="topnavLinks">
+      <a href="#about"><span class="num">01</span><span data-i18n="nav.about">Sobre</span></a>
+      <a href="#skills"><span class="num">02</span><span data-i18n="nav.skills">Stack</span></a>
+      <a href="#work"><span class="num">03</span><span data-i18n="nav.work">Projetos</span></a>
+      <a href="#experience"><span class="num">04</span><span data-i18n="nav.experience">Experiência</span></a>
+      <a href="#education"><span class="num">05</span><span data-i18n="nav.education">Formação</span></a>
+      <a href="#github"><span class="num">06</span><span data-i18n="nav.github">Open Source</span></a>
+      <a href="#resume"><span class="num">07</span><span data-i18n="nav.resume">Currículo</span></a>
+      <a href="#contact"><span class="num">08</span><span data-i18n="nav.contact">Contato</span></a>
+    </div>
+
+    <div class="topnav-actions">
+      <button type="button" class="theme-btn" id="themeToggle" aria-label="Ativar modo claro" title="Ativar modo claro">☀</button>
+      <div class="lang-toggle" role="group" aria-label="Idioma" data-i18n-attr="aria-label:a11y.language">
+        <button type="button" data-lang="pt" lang="pt-BR" class="is-active" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="topnavLinks" aria-label="Abrir menu">
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main id="main-content" tabindex="-1">
+  <section class="hero" id="top">
+    <div class="hero-watermark" aria-hidden="true">DIOGO</div>
+    <div class="container">
+      <div class="hero-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-i18n="hero.status">Disponível para novos projetos</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <div class="hero-role" data-i18n="hero.role">Desenvolvedor Full Stack Pleno</div>
+          <h1>
+            Diogo<br />
+            <span class="accent">Souza.</span>
+          </h1>
+          <p class="hero-tagline" data-i18n="hero.tagline">Desenvolvo sistemas web para saúde e educação.</p>
+          <p class="hero-desc" data-i18n="hero.description">Criei e gerencio um prontuário eletrônico em uso na atenção básica. Também atuo com suporte de TI e ensino de Computação na rede pública.</p>
+          <div class="hero-ctas">
+            <a class="btn-primary" href="#work">
+              <span data-i18n="hero.cta1">Ver projetos</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="btn-ghost" href="#resume">
+              <span data-i18n="hero.cta_resume">Ver currículo</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+        <aside class="hero-meta" aria-label="Informações profissionais" data-i18n-attr="aria-label:hero.meta_label">
+          <div class="hero-meta-item">
+            <div class="label" data-i18n="hero.loc_label">// local</div>
+            <div class="value" data-i18n="hero.meta_loc">João Pessoa, PB</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label" data-i18n="hero.focus_label">// atuação</div>
+            <div class="value" data-i18n="hero.meta_focus">Saúde · Educação</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="label" data-i18n="hero.studies_label">// pós-graduação</div>
+            <div class="value" data-i18n="hero.meta_studies">Engenharia de Software e IA Generativa</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" tabindex="-1" class="section-fade">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-i18n="about.kicker">01 — Sobre</div>
+        <h2 data-i18n="about.title">Desenvolvimento, gestão e ensino de tecnologia.</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-prose">
+          <p data-i18n="about.p1">Sou Diogo de Souza Silva, desenvolvedor full stack em João Pessoa. Criei o sistema de prontuário eletrônico de uma Unidade Básica de Saúde e gerencio sua operação na unidade.</p>
+          <p data-i18n="about.p2">Na educação pública, sou responsável pela TI de uma Secretaria de Educação e ensino algoritmos e segurança digital a turmas do 1º ao 5º ano.</p>
+          <p data-i18n="about.p3">Sou bacharel em Ciência da Computação pelo UNIPÊ e curso pós-graduação em Engenharia de Software e IA Generativa.</p>
+        </div>
+        <div>
+          <div class="eyebrow-row">
+            <span data-i18n="about.facts_title">Competências profissionais</span>
+            <span>04</span>
+          </div>
+          <div class="facts">
+            <div class="fact">
+              <div class="fact-num">01</div>
+              <div>
+                <div class="fact-title" data-i18n="about.facts.0.0">Gestão de projetos</div>
+                <div class="fact-desc" data-i18n="about.facts.0.1">Organização das demandas de tecnologia e acompanhamento das entregas.</div>
+              </div>
+            </div>
+            <div class="fact">
+              <div class="fact-num">02</div>
+              <div>
+                <div class="fact-title" data-i18n="about.facts.1.0">Resolução de problemas</div>
+                <div class="fact-desc" data-i18n="about.facts.1.1">Suporte técnico e manutenção de sistemas no dia a dia.</div>
+              </div>
+            </div>
+            <div class="fact">
+              <div class="fact-num">03</div>
+              <div>
+                <div class="fact-title" data-i18n="about.facts.2.0">Comunicação</div>
+                <div class="fact-desc" data-i18n="about.facts.2.1">Explicação de conceitos técnicos com atividades e materiais adaptados.</div>
+              </div>
+            </div>
+            <div class="fact">
+              <div class="fact-num">04</div>
+              <div>
+                <div class="fact-title" data-i18n="about.facts.3.0">Trabalho em equipe</div>
+                <div class="fact-desc" data-i18n="about.facts.3.1">Colaboração em desenvolvimento e projetos de extensão.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" tabindex="-1" class="section-fade">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-i18n="skills.kicker">02 — Stack</div>
+        <h2 data-i18n="skills.title">Tecnologias com as quais trabalho.</h2>
+        <p class="lead" data-i18n="skills.subtitle">Tecnologias usadas em experiências profissionais e áreas que sigo estudando.</p>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-cell">
+          <div class="stack-num" aria-hidden="true">01 / 04</div>
+          <div>
+            <div class="stack-name" data-i18n="skills.categories.0.name">Frontend</div>
+            <div class="stack-desc" data-i18n="skills.categories.0.desc">Interfaces web com JavaScript e frameworks frontend.</div>
+          </div>
+          <div class="stack-chips">
+            <span class="stack-chip" data-i18n="skills.advanced_js">JavaScript avançado</span>
+            <span class="stack-chip">React</span>
+            <span class="stack-chip">Angular</span>
+            <span class="stack-chip">HTML</span>
+            <span class="stack-chip">CSS</span>
+          </div>
+        </div>
+        <div class="stack-cell">
+          <div class="stack-num" aria-hidden="true">02 / 04</div>
+          <div>
+            <div class="stack-name" data-i18n="skills.categories.1.name">Backend</div>
+            <div class="stack-desc" data-i18n="skills.categories.1.desc">Funcionalidades de servidor e manutenção de aplicações web.</div>
+          </div>
+          <div class="stack-chips">
+            <span class="stack-chip">Python</span>
+            <span class="stack-chip">Django</span>
+            <span class="stack-chip">PHP</span>
+          </div>
+        </div>
+        <div class="stack-cell">
+          <div class="stack-num" aria-hidden="true">03 / 04</div>
+          <div>
+            <div class="stack-name" data-i18n="skills.categories.2.name">Dados e IA</div>
+            <div class="stack-desc" data-i18n="skills.categories.2.desc">Bancos relacionais e fundamentos de redes neurais e processamento de linguagem natural.</div>
+          </div>
+          <div class="stack-chips">
+            <span class="stack-chip">MySQL</span>
+            <span class="stack-chip" data-i18n="skills.gen_ai">IA generativa</span>
+            <span class="stack-chip" data-i18n="skills.deep_learning">Fundamentos de deep learning</span>
+          </div>
+        </div>
+        <div class="stack-cell">
+          <div class="stack-num" aria-hidden="true">04 / 04</div>
+          <div>
+            <div class="stack-name" data-i18n="skills.categories.3.name">Ferramentas</div>
+            <div class="stack-desc" data-i18n="skills.categories.3.desc">Ambientes de desenvolvimento, organização de tarefas e produtividade.</div>
+          </div>
+          <div class="stack-chips">
+            <span class="stack-chip">Docker</span>
+            <span class="stack-chip">Trello</span>
+            <span class="stack-chip">Microsoft Office</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" tabindex="-1" class="section-fade">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-i18n="work.kicker">03 — Projetos em destaque</div>
+        <h2 data-i18n="work.title">Trabalhos selecionados.</h2>
+        <p class="lead" data-i18n="work.subtitle">Sistemas usados na prática, extensão universitária e projetos com código público.</p>
+      </div>
+      <div class="work-list">
+        <a class="work-row" href="#experience-ubs">
+          <div class="work-num" aria-hidden="true">01</div>
+          <div class="work-main">
+            <div class="work-meta" data-i18n="work.entries.0.kind">Saúde · Unidade Básica de Saúde</div>
+            <h3 class="work-title" data-i18n="work.entries.0.title">Prontuário eletrônico para UBS</h3>
+            <div class="work-desc" data-i18n="work.entries.0.description">Desenvolvi o sistema de prontuário eletrônico e sou responsável pela gestão do sistema em uso na unidade.</div>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag" data-i18n="work.in_use">Em uso</span>
+          </div>
+          <div class="work-arrow" aria-hidden="true">→</div>
+        </a>
+        <a class="work-row" href="#experience-ufpb">
+          <div class="work-num" aria-hidden="true">02</div>
+          <div class="work-main">
+            <div class="work-meta" data-i18n="work.entries.1.kind">Extensão universitária · UFPB</div>
+            <h3 class="work-title" data-i18n="work.entries.1.title">Análise de comentários com IA</h3>
+            <div class="work-desc" data-i18n="work.entries.1.description">Colaborei na implementação de uma ferramenta de IA para análise de comentários em um projeto de extensão da UFPB.</div>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">Python</span>
+            <span class="work-tag">Django</span>
+            <span class="work-tag">Docker</span>
+          </div>
+          <div class="work-arrow" aria-hidden="true">→</div>
+        </a>
+        <a class="work-row" href="https://github.com/SouzaDiog0/situacao_problema_1">
+          <div class="work-num" aria-hidden="true">03</div>
+          <div class="work-main">
+            <div class="work-meta" data-i18n="work.entries.2.kind">Educação</div>
+            <h3 class="work-title" data-i18n="work.entries.2.title">Blocos para Todos</h3>
+            <div class="work-desc" data-i18n="work.entries.2.description">Ambiente de programação em blocos para crianças, com desafios progressivos, narração e uso pelo teclado.</div>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">TypeScript</span>
+          </div>
+          <div class="work-arrow" aria-hidden="true">→</div>
+        </a>
+        <a class="work-row" href="https://github.com/SouzaDiog0/persistencia_poliglota">
+          <div class="work-num" aria-hidden="true">04</div>
+          <div class="work-main">
+            <div class="work-meta" data-i18n="work.entries.3.kind">Aplicação e dados</div>
+            <h3 class="work-title" data-i18n="work.entries.3.title">Persistência poliglota</h3>
+            <div class="work-desc" data-i18n="work.entries.3.description">Projeto em grupo com uma aplicação Python que separa a persistência e os serviços de dados em módulos.</div>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">Python</span>
+          </div>
+          <div class="work-arrow" aria-hidden="true">→</div>
+        </a>
+        <a class="work-row" href="https://github.com/SouzaDiog0/atv-aplicacoes-para-internet">
+          <div class="work-num" aria-hidden="true">05</div>
+          <div class="work-main">
+            <div class="work-meta" data-i18n="work.entries.4.kind">Refatoração web</div>
+            <h3 class="work-title" data-i18n="work.entries.4.title">Refatoração de um site legado</h3>
+            <div class="work-desc" data-i18n="work.entries.4.description">Comparação entre a página original e a versão refatorada com HTML semântico, CSS externo e documentação das mudanças.</div>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">HTML</span>
+            <span class="work-tag">CSS</span>
+          </div>
+          <div class="work-arrow" aria-hidden="true">→</div>
+        </a>
+        <a class="work-row" href="https://github.com/SouzaDiog0/Computacao-Grafica-JogoComOpenGL">
+          <div class="work-num" aria-hidden="true">06</div>
+          <div class="work-main">
+            <div class="work-meta" data-i18n="work.entries.5.kind">Computação gráfica</div>
+            <h3 class="work-title" data-i18n="work.entries.5.title">Pingue-pongue em OpenGL</h3>
+            <div class="work-desc" data-i18n="work.entries.5.description">Projeto de computação gráfica que implementa um jogo de pingue-pongue em C++ com OpenGL.</div>
+          </div>
+          <div class="work-tags">
+            <span class="work-tag">C++</span>
+            <span class="work-tag">OpenGL</span>
+          </div>
+          <div class="work-arrow" aria-hidden="true">→</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" tabindex="-1" class="section-fade">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-i18n="experience.kicker">04 — Experiência</div>
+        <h2 data-i18n="experience.title">Experiência profissional.</h2>
+        <p class="lead" data-i18n="experience.subtitle">Desenvolvimento de sistemas, suporte de TI e ensino de Computação.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item" id="experience-ubs" tabindex="-1">
+          <div class="tl-period" data-i18n="experience.entries.0.label">Atuação atual</div>
+          <div class="tl-body">
+            <h3 class="tl-role" data-i18n="experience.entries.0.title">Desenvolvedor e gestor de sistema</h3>
+            <div class="tl-company" data-i18n="experience.entries.0.context">Unidade Básica de Saúde</div>
+            <ul class="tl-bullets">
+              <li data-i18n="experience.entries.0.highlights.0">Desenvolvi o prontuário eletrônico da UBS e gerencio o sistema em uso na unidade.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period" data-i18n="experience.entries.1.label">Atuação atual</div>
+          <div class="tl-body">
+            <h3 class="tl-role" data-i18n="experience.entries.1.title">Responsável por TI</h3>
+            <div class="tl-company" data-i18n="experience.entries.1.context">Secretaria de Educação</div>
+            <ul class="tl-bullets">
+              <li data-i18n="experience.entries.1.highlights.0">Atendo às demandas de tecnologia da Secretaria e presto suporte técnico à equipe no dia a dia.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item" id="experience-ufpb" tabindex="-1">
+          <div class="tl-period" data-i18n="experience.entries.2.label">Março a dezembro de 2024</div>
+          <div class="tl-body">
+            <h3 class="tl-role" data-i18n="experience.entries.2.title">Desenvolvedor full stack</h3>
+            <div class="tl-company" data-i18n="experience.entries.2.context">Projeto de extensão da UFPB · João Pessoa, PB</div>
+            <ul class="tl-bullets">
+              <li data-i18n="experience.entries.2.highlights.0">Desenvolvi interfaces em React, JavaScript, HTML e CSS e funcionalidades de back-end em Python e Django.</li>
+              <li data-i18n="experience.entries.2.highlights.1">Colaborei na implementação de uma ferramenta de IA para analisar comentários com Python, Django e Docker.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period" data-i18n="experience.entries.3.label">Desenvolvimento web</div>
+          <div class="tl-body">
+            <h3 class="tl-role" data-i18n="experience.entries.3.title">Manutenção de sistemas web</h3>
+            <div class="tl-company" data-i18n="experience.entries.3.context">Policlínica</div>
+            <ul class="tl-bullets">
+              <li data-i18n="experience.entries.3.highlights.0">Realizei manutenção de interfaces em HTML, CSS e JavaScript e de funcionalidades em PHP.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-period" data-i18n="experience.entries.4.label">Atuação atual</div>
+          <div class="tl-body">
+            <h3 class="tl-role" data-i18n="experience.entries.4.title">Professor de Computação</h3>
+            <div class="tl-company" data-i18n="experience.entries.4.context">Rede pública de ensino</div>
+            <ul class="tl-bullets">
+              <li data-i18n="experience.entries.4.highlights.0">Ensino algoritmos e segurança digital a turmas do 1º ao 5º ano com atividades práticas em tablets e materiais visuais adaptados.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" tabindex="-1" class="section-fade">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-i18n="education.kicker">05 — Formação</div>
+        <h2 data-i18n="education.title">Formação acadêmica.</h2>
+        <p class="lead" data-i18n="education.subtitle">Graduação, pós-graduação, extensão e cursos complementares.</p>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="label" data-i18n="education.entries.0.label">Pós-graduação em andamento</div>
+          <h3 class="inst" data-i18n="education.entries.0.title">Engenharia de Software e IA Generativa</h3>
+        </div>
+        <div class="edu-card">
+          <div class="label" data-i18n="education.entries.1.label">Bacharelado concluído</div>
+          <h3 class="inst" data-i18n="education.entries.1.title">Ciência da Computação</h3>
+          <div class="course" data-i18n="education.entries.1.focus">Centro Universitário de João Pessoa (UNIPÊ)</div>
+        </div>
+        <div class="edu-card">
+          <div class="label" data-i18n="education.entries.2.label">Extensão universitária</div>
+          <h3 class="inst" data-i18n="education.entries.2.title">Fábrica de Software do UNIPÊ</h3>
+          <div class="course" data-i18n="education.entries.2.focus">Extensionista em 2024.1 e 2026.1 · 216 h por semestre · 432 h no total</div>
+        </div>
+        <div class="edu-card">
+          <div class="label" data-i18n="education.entries.3.label">Idioma</div>
+          <h3 class="inst" data-i18n="education.entries.3.title">Inglês básico</h3>
+        </div>
+        <div class="edu-card edu-courses">
+          <h3 class="inst" data-i18n="education.courses.title">Cursos selecionados</h3>
+          <div class="course" data-i18n="education.courses.provider">Cursa · Junho de 2026</div>
+          <ul class="tl-bullets">
+            <li data-i18n="education.courses.featured.0">Programação em Go (Golang) em Português: Do Zero ao Ninja — 21 h 07 min</li>
+            <li data-i18n="education.courses.featured.1">Ruby on Rails para iniciantes — 16 h 26 min</li>
+            <li data-i18n="education.courses.featured.2">Criação de loja virtual — 20 h 30 min</li>
+            <li data-i18n="education.courses.featured.3">Deep Learning Completo: Redes Neurais, CNNs, RNNs e PLN — 9 h 10 min</li>
+          </ul>
+          <ul class="tl-bullets">
+            <li data-i18n="education.courses.others.0">Programar do Zero com JavaScript (DIO)</li>
+            <li data-i18n="education.courses.others.1">MySQL (Curso em Vídeo)</li>
+            <li data-i18n="education.courses.others.2">Desenvolvimento Web e Flutter (Udemy)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="github" tabindex="-1" class="section-fade">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-i18n="github.kicker">06 — Open Source</div>
+        <h2 data-i18n="github.title">Atividade no GitHub.</h2>
+        <p class="lead" data-i18n="github.subtitle">Atividade pública, repositórios recentes e contribuições.</p>
+      </div>
+
+      <div class="gh-stats">
+        <div class="gh-stat">
+          <div class="num" id="ghStatRepos" data-state="loading">—</div>
+          <div class="lbl" data-i18n="github.stat_repos">Repositórios públicos</div>
+        </div>
+        <div class="gh-stat">
+          <div class="num" id="ghStatStars" data-state="loading">—</div>
+          <div class="lbl" data-i18n="github.stat_stars">Estrelas acumuladas</div>
+        </div>
+        <div class="gh-stat">
+          <div class="num" id="ghStatContrib" data-state="loading">—</div>
+          <div class="lbl" data-i18n="github.stat_contrib">Contribuições no último ano</div>
+        </div>
+        <div class="gh-stat">
+          <div class="num" id="ghStatPRs" data-state="loading">—</div>
+          <div class="lbl" data-i18n="github.stat_prs">Pull requests abertos</div>
+        </div>
+      </div>
+
+      <div class="gh-contrib">
+        <div class="gh-contrib-head">
+          <div class="gh-contrib-title" data-i18n="github.contrib_title">Contribuições — últimos 12 meses</div>
+          <div class="gh-legend">
+            <span data-i18n="github.contrib_legend_less">Menos</span>
+            <div class="gh-legend-cells">
+              <span data-level="0"></span>
+              <span data-level="1"></span>
+              <span data-level="2"></span>
+              <span data-level="3"></span>
+              <span data-level="4"></span>
+            </div>
+            <span data-i18n="github.contrib_legend_more">Mais</span>
+          </div>
+        </div>
+        <div class="gh-grid" id="ghGrid" role="img" tabindex="0" hidden aria-label="Calendário de contribuições do GitHub" data-i18n-attr="aria-label:github.calendar_label"></div>
+        <p id="ghGridStatus" class="mono" data-i18n="github.no_js">Veja os dados atualizados no perfil do GitHub.</p>
+      </div>
+
+      <div class="eyebrow-row">
+        <span data-i18n="github.pinned_title">Repositórios recentes</span>
+        <a class="eyebrow-link" id="ghProfileLink" href="https://github.com/SouzaDiog0" target="_blank" rel="noopener noreferrer" data-i18n="github.view_profile">Ver perfil completo →</a>
+      </div>
+      <div class="gh-pinned" id="ghPinned">
+        <div class="gh-pin" data-state="loading" aria-hidden="true">
+          <div class="gh-pin-head"><div class="gh-pin-name">—</div></div>
+          <div class="gh-pin-desc">—</div>
+        </div>
+        <div class="gh-pin" data-state="loading" aria-hidden="true">
+          <div class="gh-pin-head"><div class="gh-pin-name">—</div></div>
+          <div class="gh-pin-desc">—</div>
+        </div>
+        <div class="gh-pin" data-state="loading" aria-hidden="true">
+          <div class="gh-pin-head"><div class="gh-pin-name">—</div></div>
+          <div class="gh-pin-desc">—</div>
+        </div>
+        <div class="gh-pin" data-state="loading" aria-hidden="true">
+          <div class="gh-pin-head"><div class="gh-pin-name">—</div></div>
+          <div class="gh-pin-desc">—</div>
+        </div>
+      </div>
+      <p class="gh-note" id="ghNote" role="status"></p>
+    </div>
+  </section>
+
+  <section id="resume" tabindex="-1" class="section-fade resume">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-i18n="resume.kicker">07 — Currículo</div>
+        <h2 data-i18n="resume.title">Currículo completo.</h2>
+        <p class="lead" data-i18n="resume.language">Documento original em português.</p>
+      </div>
+      <div class="resume-panel">
+        <div class="resume-actions">
+          <a class="btn-primary" href="assets/files/cv-diogo-souza.pdf" target="_blank" rel="noopener" aria-label="Abrir o currículo em PDF em uma nova aba" data-i18n-attr="aria-label:resume.open_label">
+            <span data-i18n="resume.open">Abrir PDF</span> <span aria-hidden="true">↗</span>
+          </a>
+          <a class="btn-ghost" href="assets/files/cv-diogo-souza.pdf" download="Curriculo_Diogo_Souza.pdf">
+            <span data-i18n="resume.download">Baixar PDF</span> <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+        <a class="resume-preview" href="assets/files/cv-diogo-souza.pdf" target="_blank" rel="noopener" aria-label="Abrir o currículo em PDF em uma nova aba" data-i18n-attr="aria-label:resume.open_label">
+          <img class="resume-viewer" src="assets/files/cv-diogo-souza.webp" alt="" width="1654" height="2339" loading="lazy" decoding="async" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" tabindex="-1" class="contact section-fade">
+    <div class="container">
+      <div class="section-head">
+        <div class="kicker" data-i18n="contact.kicker">08 — Contato</div>
+      </div>
+      <div class="contact-grid">
+        <div>
+          <h2 class="contact-display">
+            <span data-i18n="contact.title_lead">Vamos</span>
+            <span class="accent" data-i18n="contact.title_accent">conversar.</span>
+          </h2>
+          <p class="hero-desc" style="margin-top:24px" data-i18n="contact.subtitle">Entre em contato para conversar sobre projetos, oportunidades e parcerias.</p>
+        </div>
+        <div class="contact-card">
+          <div class="contact-row" id="contactEmail">
+            <div class="label" data-i18n="contact.email_label">E-mail</div>
+            <div class="contact-email">
+              <a id="contactEmailValue" href="mailto:contato.diogosn@gmail.com">contato.diogosn@gmail.com</a>
+              <button type="button" id="copyEmailBtn" hidden data-i18n="contact.copy">Copiar</button>
+            </div>
+            <p class="copy-status" id="copyEmailStatus" role="status"></p>
+          </div>
+          <div class="contact-row">
+            <div class="label" data-i18n="contact.phone_label">Telefone</div>
+            <div class="contact-email">
+              <a href="tel:+5583982305053">+55 (83) 98230-5053</a>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="label" data-i18n="contact.socials_label">Onde me encontrar</div>
+            <div class="socials">
+              <a class="social-row" href="https://github.com/SouzaDiog0" target="_blank" rel="noopener noreferrer">
+                <span class="platform">GitHub</span>
+                <span class="handle">@SouzaDiog0</span>
+                <span class="arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <div><span id="footerYear">2026</span> · <span data-i18n="footer.built">Construído com cuidado por Diogo Souza.</span></div>
+    <div><span style="color:var(--fg-4)" data-i18n="footer.version">v2.0</span></div>
+  </div>
+</footer>
+
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/github.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
