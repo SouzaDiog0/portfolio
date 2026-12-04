@@ -74,13 +74,6 @@
 
   /* ----------------- Theme ----------------- */
 
-  function getInitialTheme() {
-    var saved = safeStorage(function () { return localStorage.getItem(THEME_KEY); }, null);
-    if (saved === "dark" || saved === "light") return saved;
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) return "light";
-    return "dark";
-  }
-
   function applyTheme(theme, persist) {
     document.documentElement.setAttribute("data-theme", theme);
     var meta = document.getElementById("themeColorMeta");
@@ -101,22 +94,25 @@
   }
 
   function setupThemeToggle() {
+    var saved = safeStorage(function () { return localStorage.getItem(THEME_KEY); }, null);
+    var explicitChoice = saved === "light" || saved === "dark";
+    var query = document.documentElement.getAttribute("data-phone-theme-query");
+    var phone = window.matchMedia && query ? window.matchMedia(query) : null;
+    applyTheme(explicitChoice ? saved : (phone && phone.matches ? "light" : "dark"));
+
     var btn = document.getElementById("themeToggle");
     if (!btn) return;
-    var explicitChoice = safeStorage(function () {
-      var saved = localStorage.getItem(THEME_KEY);
-      return saved === "light" || saved === "dark";
-    }, false);
     btn.addEventListener("click", function () {
       var current = document.documentElement.getAttribute("data-theme") || "dark";
       explicitChoice = true;
       applyTheme(current === "dark" ? "light" : "dark", true);
     });
 
-    var systemTheme = window.matchMedia("(prefers-color-scheme: light)");
-    systemTheme.addEventListener("change", function (event) {
-      if (!explicitChoice) applyTheme(event.matches ? "light" : "dark");
-    });
+    if (phone) {
+      phone.addEventListener("change", function (event) {
+        if (!explicitChoice) applyTheme(event.matches ? "light" : "dark");
+      });
+    }
   }
 
   function setupLangToggle() {
@@ -452,9 +448,8 @@
 
   /* ----------------- Init ----------------- */
 
-  applyTheme(getInitialTheme());
-  initLang();
   setupThemeToggle();
+  initLang();
   setupLangToggle();
   setupMobileNav();
   document.documentElement.classList.add("js");

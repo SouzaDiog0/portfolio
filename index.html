@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-phone-theme-query="(hover: none) and (pointer: coarse) and (max-width: 767px), (hover: none) and (pointer: coarse) and (max-width: 1023px) and (max-height: 520px)">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,17 +18,18 @@
 
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 
-<!-- Runs before first paint so a saved/system theme applies with no flash.
-     Duplicates a sliver of main.js's logic on purpose: it has to be inline
-     and synchronous to run ahead of CSS, so it can't wait for that file. -->
+<!-- Apply the initial theme before the stylesheet loads. -->
 <script>
 (function () {
+  var root = document.documentElement;
+  var phone = window.matchMedia && window.matchMedia(root.getAttribute("data-phone-theme-query"));
+  var theme = phone && phone.matches ? "light" : "dark";
   try {
     var saved = localStorage.getItem("portfolio-theme");
-    var theme = saved === "dark" || saved === "light" ? saved :
-      (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-    document.documentElement.setAttribute("data-theme", theme);
+    if (saved === "dark" || saved === "light") theme = saved;
   } catch (e) {}
+  root.setAttribute("data-theme", theme);
+  document.getElementById("themeColorMeta").setAttribute("content", theme === "light" ? "#faf9f6" : "#15161a");
 })();
 </script>
 
