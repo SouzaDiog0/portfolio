@@ -27,7 +27,7 @@ var I18N = {
     hero: {
       status: "Disponível para novos projetos",
       role: "Desenvolvedor Full Stack Pleno",
-      tagline: "Desenvolvo sistemas web que simplificam processos e organizam dados.",
+      tagline: "Desenvolvo sistemas que simplificam processos e organizam dados.",
       description: "Do frontend ao backend, crio e mantenho aplicações adaptadas às necessidades de cada projeto.",
       cta1: "Ver projetos",
       meta_loc: "João Pessoa, PB",
@@ -262,7 +262,7 @@ var I18N = {
     hero: {
       status: "Available for new projects",
       role: "Mid-level Full Stack Developer",
-      tagline: "I build web applications that streamline workflows and organize data.",
+      tagline: "I build systems that streamline workflows and organize data.",
       description: "From frontend to backend, I build and maintain applications around each project's needs.",
       cta1: "View work",
       meta_loc: "João Pessoa, Brazil",
