@@ -17,4 +17,5 @@ _old-react-version/
 # In case tooling gets added later
 node_modules/
 .env
+.env.local
 .vercel/
