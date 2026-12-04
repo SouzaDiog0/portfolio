@@ -3,7 +3,7 @@ var I18N = {
   pt: {
     meta: {
       title: "Diogo de Souza Silva — Desenvolvedor Full Stack",
-      description: "Portfólio de Diogo de Souza Silva, desenvolvedor full stack pleno com atuação em saúde, educação pública e tecnologia.",
+      description: "Portfólio de Diogo de Souza Silva, desenvolvedor full stack pleno. Criação e manutenção de aplicações web para diversos setores.",
     },
     a11y: {
       skip_to_content: "Pular para o conteúdo",
@@ -27,15 +27,15 @@ var I18N = {
     hero: {
       status: "Disponível para novos projetos",
       role: "Desenvolvedor Full Stack Pleno",
-      tagline: "Desenvolvo sistemas web para saúde e educação.",
-      description: "Criei e gerencio um prontuário eletrônico em uso na atenção básica. Também atuo com suporte de TI e ensino de Computação na rede pública.",
+      tagline: "Desenvolvo soluções web sob medida.",
+      description: "Do frontend ao backend, crio e mantenho aplicações adaptadas às necessidades de cada projeto.",
       cta1: "Ver projetos",
       meta_loc: "João Pessoa, PB",
       meta_label: "Informações profissionais",
       loc_label: "// local",
       cta_resume: "Ver currículo",
       focus_label: "// atuação",
-      meta_focus: "Saúde · Educação",
+      meta_focus: "Projetos em diversos setores",
       studies_label: "// pós-graduação",
       meta_studies: "Engenharia de Software e IA Generativa",
     },
@@ -238,7 +238,7 @@ var I18N = {
   en: {
     meta: {
       title: "Diogo de Souza Silva — Full Stack Developer",
-      description: "Portfolio of Diogo de Souza Silva, a mid-level full stack developer working in healthcare, public education, and technology.",
+      description: "Portfolio of Diogo de Souza Silva, a mid-level full stack developer who builds and maintains web applications across industries.",
     },
     a11y: {
       skip_to_content: "Skip to content",
@@ -262,15 +262,15 @@ var I18N = {
     hero: {
       status: "Available for new projects",
       role: "Mid-level Full Stack Developer",
-      tagline: "I build web systems for healthcare and education.",
-      description: "I built and manage an electronic health record system used in primary care. I also provide IT support and teach computing in public education.",
+      tagline: "I build web solutions tailored to each project.",
+      description: "From frontend to backend, I build and maintain applications around each project's needs.",
       cta1: "View work",
       meta_loc: "João Pessoa, Brazil",
       meta_label: "Professional information",
       loc_label: "// location",
       cta_resume: "View résumé",
       focus_label: "// focus",
-      meta_focus: "Healthcare · Education",
+      meta_focus: "Projects across industries",
       studies_label: "// postgraduate studies",
       meta_studies: "Software Engineering and Generative AI",
     },
